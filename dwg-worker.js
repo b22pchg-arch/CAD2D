@@ -39,6 +39,8 @@ const n = (value, fallback = 0) => {
 };
 const p2 = (value) => ({ x: n(value?.x ?? value?.X), y: n(value?.y ?? value?.Y) });
 const upper = (value) => String(value ?? '').trim().toUpperCase();
+function normalizeDrawingUnitWorker(code){const v=Math.trunc(Number(code));return v===0?'Unitless':v===4?'mm':v===5?'cm':v===6?'m':'mm'}
+function detectDrawingUnitWorker(database,meta){const candidates=[meta?.insunits,meta?.INSUNITS,database?.insunits,database?.INSUNITS,database?.header?.insunits,database?.header?.INSUNITS,database?.header_vars?.insunits,database?.header_vars?.INSUNITS,database?.headerVars?.insunits,database?.headerVars?.INSUNITS,database?.variables?.insunits,database?.variables?.INSUNITS];for(const value of candidates){if(value!==undefined&&value!==null&&String(value).trim()!=='')return normalizeDrawingUnitWorker(value)}return'mm'}
 const clonePoint = (p) => ({ x: n(p?.x), y: n(p?.y) });
 const int = (value, fallback = 0) => Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : fallback;
 
@@ -920,6 +922,7 @@ function convertDatabase(database, fileName, meta = {}, rawTables = null) {
   return {
     projectType: 'DwgSketchProject',
     version: 5,
+    drawingUnit: detectDrawingUnitWorker(database, meta),
     savedAt: new Date().toISOString(),
     sourceFormat: 'DWG Direct WebAssembly',
     sourceFile: fileName,
