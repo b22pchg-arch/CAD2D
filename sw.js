@@ -1,7 +1,7 @@
 'use strict';
 const APP_VERSION='0.22.22';
 const WORKER_CACHE_REV='0.22.22-drawing-units-hf1-fix2';
-const CACHE_NAME='dwg-sketch-pwa-v'+APP_VERSION+'-v01822-drawing-units-hf1-fix2-input-unit';
+const CACHE_NAME='dwg-sketch-pwa-v'+APP_VERSION+'-v01822-drawing-units-hf1-fix2-input-unit-text-style-hf1';
 const WORKER_URL='./dwg-worker.js?v='+encodeURIComponent(WORKER_CACHE_REV);
 const CORE_ASSETS=[
   './','./index.html','./manifest.webmanifest','./version.json',WORKER_URL,
